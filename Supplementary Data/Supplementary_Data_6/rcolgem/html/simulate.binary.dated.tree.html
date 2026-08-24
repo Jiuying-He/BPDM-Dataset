@@ -1,0 +1,85 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><title>R: Simulate a binary dated tree using a coalescent model and...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body>
+
+<table width="100%" summary="page for simulate.binary.dated.tree {rcolgem}"><tr><td>simulate.binary.dated.tree {rcolgem}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Simulate a binary dated tree using a coalescent model and given a demographic history</h2>
+
+<h3>Usage</h3>
+
+<pre>
+  simulate.binary.dated.tree(births, deaths, nonDemeDynamics,  t0, x0, sampleTimes, sampleStates,  migrations=NA,  parms=NA, fgyResolution = 2000, integrationMethod = 'rk4') 
+</pre>
+
+
+<h3>Arguments</h3>
+
+<table summary="R argblock">
+<tr valign="top"><td><code>births</code></td>
+<td>
+<p> A vector or matrix of strings. These are evaluated as equations for the number of births within and between demes. Must have rownames and colnames corresponding to the names of demes.</p>
+</td></tr>
+<tr valign="top"><td><code>deaths</code></td>
+<td>
+<p> A vector of strings. These are evaluated as equations for the rate that lineages in each deme are terminated.  Must have rownames corresponding to the names of demes.</p>
+</td></tr>
+<tr valign="top"><td><code>nonDemeDynamics</code></td>
+<td>
+<p> A vector of strings. These are evaluated as equations for the rate of change of state variables that do not correspond to demes. Vector must have names of state variables. </p>
+</td></tr>
+<tr valign="top"><td><code>t0</code></td>
+<td>
+<p> The time of origin of the process. Should be before root of genealogy. </p>
+</td></tr> 
+<tr valign="top"><td><code>x0</code></td>
+<td>
+<p> A vector of initial conditions for the demographic process (the state of the system at time t0). Should include the name and value of all variables mentioned in births and nonDemeDynamics. </p>
+</td></tr>
+<tr valign="top"><td><code>sampleTimes</code></td>
+<td>
+<p>A vector of times for each sample. The names attribute will match tip.label of the generated tree. </p>
+</td></tr>
+<tr valign="top"><td><code>sampleStates</code></td>
+<td>
+<p>A matrix of states for each sample. There is one row for each sample, and row names should match the names of sampleTimes. Each column gives the probability that the sample is in the deme 1..m at the time of sampling. </p>
+</td></tr>
+<tr valign="top"><td><code>migrations</code></td>
+<td>
+<p> A vector or matrix of strings. These are evaluated as equations for the number of migrations between demes. Must have rownames and colnames corresponding to the names of demes. Should be omitted if there is only one deme.</p>
+</td></tr>
+<tr valign="top"><td><code>parms</code></td>
+<td>
+<p>A list of parameters that will be accessible to differential equations specified in births, migrations and nonDemeDynamics.</p>
+</td></tr>
+<tr valign="top"><td><code>fgyResolution</code></td>
+<td>
+<p>Determines timestep of ODEs (larger values gives smaller time step)</p>
+</td></tr>
+<tr valign="top"><td><code>integrationMethod</code></td>
+<td>
+<p>Passed to lsoda. Higher precision may be obtained with methods such as <em>adams</em> at some computational cost. </p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A binaryDatedTree, extends ape::phylo and includes heights of all nodes, time before most recent sample when node occurs. 
+</p>
+
+
+<h3>Author(s)</h3>
+
+<p>Erik M Volz
+</p>
+
+
+<h3>References</h3>
+
+<p>E. M. Volz, Complex population dynamics and the coalescent under neutrality, Genetics, January, 2012
+</p>
+
+<hr /><div style="text-align: center;">[Package <em>rcolgem</em> version 0.0.5 <a href="00Index.html">Index</a>]</div>
+</body></html>

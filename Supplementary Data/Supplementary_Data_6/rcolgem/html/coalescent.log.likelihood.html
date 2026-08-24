@@ -1,0 +1,122 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><title>R: Compute the likelihood of a gene genealogy conditonal on a...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body>
+
+<table width="100%" summary="page for coalescent.log.likelihood {rcolgem}"><tr><td>coalescent.log.likelihood {rcolgem}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>
+Compute the likelihood of a gene genealogy conditonal on a demographic history.
+</h2>
+
+<h3>Description</h3>
+
+<p>The likelihood of a dated tree is calculated conditional on a demographic history, which consists of the timeseries of births, migrations, and population sizes in the population. 
+</p>
+
+
+<h3>Usage</h3>
+
+<pre>
+coalescent.log.likelihood( bdt, births, deaths, nonDemeDynamics
+   ,  t0, x0,  migrations=NA,  parms=NA, fgyResolution = 2000
+   , integrationMethod = 'rk4',  censorAtHeight=FALSE
+   , forgiveAgtY=.2, returnTree=FALSE)
+</pre>
+
+
+<h3>Arguments</h3>
+
+<table summary="R argblock">
+<tr valign="top"><td><code>bdt</code></td>
+<td>
+<p>A binaryDatedTree object which extends ape:phylo and includes dates of tips and internal nodes.</p>
+</td></tr>
+<tr valign="top"><td><code>births</code></td>
+<td>
+<p> A vector or matrix of strings. These are evaluated as equations for the number of births within and between demes. Must have rownames and colnames corresponding to the names of demes.</p>
+</td></tr>
+<tr valign="top"><td><code>deaths</code></td>
+<td>
+<p> A vector of strings. These are evaluated as equations for the rate that lineages in each deme are terminated.  Must have rownames corresponding to the names of demes.</p>
+</td></tr>
+<tr valign="top"><td><code>nonDemeDynamics</code></td>
+<td>
+<p> A vector of strings. These are evaluated as equations for the rate of change of state variables that do not correspond to demes. Vector must have names of state variables. </p>
+</td></tr>
+<tr valign="top"><td><code>t0</code></td>
+<td>
+<p> The time of origin of the process. Should be before root of genealogy. </p>
+</td></tr> 
+<tr valign="top"><td><code>x0</code></td>
+<td>
+<p> A vector of initial conditions for the demographic process (the state of the system at time t0). Should include the name and value of all variables mentioned in births and nonDemeDynamics. </p>
+</td></tr>
+<tr valign="top"><td><code>migrations</code></td>
+<td>
+<p> A vector or matrix of strings. These are evaluated as equations for the number of migrations between demes. Must have rownames and colnames corresponding to the names of demes. Should be omitted if there is only one deme.</p>
+</td></tr>
+<tr valign="top"><td><code>parms</code></td>
+<td>
+<p>A list of parameters that will be accessible to differential equations specified in births, migrations and nonDemeDynamics.</p>
+</td></tr>
+<tr valign="top"><td><code>fgyResolution</code></td>
+<td>
+<p>Determines timestep of ODEs (larger values gives smaller time step)</p>
+</td></tr>
+<tr valign="top"><td><code>integrationMethod</code></td>
+<td>
+<p>Passed to lsoda. Higher precision may be obtained with methods such as <em>adams</em> at some computational cost. </p>
+</td></tr>
+<tr valign="top"><td><code>censorAtHeight</code></td>
+<td>
+<p>Boolean or numeric. If numeric, will ignore all parts of the tree older than this value when calculating the likelihood.</p>
+</td></tr>
+<tr valign="top"><td><code>forgiveAgtY</code></td>
+<td>
+<p>If this is zero, function will return -Inf if at any point the number of lineages exceeds population size. If this value is between zero and one, function will return -Inf if the number of lineages exceeds population size AND number of lineages is less than this value times sample size. This can be useful when fitting models where the number of lineages is close to population size, which often happens during early period of exponential growth. </p>
+</td></tr>
+<tr valign="top"><td><code>returnTree</code></td>
+<td>
+<p> If TRUE, the return value is a list with two elements. The first element is the log likelihood, and the second element is a modified version of the binaryDatedTree that includes the estimated ancestral states along each lineage. Ancestral state information is contained in the matrices lstates and ustates, which has the same number of rows as the tree edge attribute. These respectively describe the state at the beginning and end of each edge (present to past). </p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>See vignettes for  detailed usage. 
+</p>
+
+
+<h3>Value</h3>
+
+
+
+
+
+
+<p>The log likelihood (numeric). 
+</p>
+
+
+<h3>Author(s)</h3>
+
+<p>Erik M Volz
+</p>
+
+
+<h3>References</h3>
+
+<p>E. M. Volz, Complex population dynamics and the coalescent under neutrality, Genetics, January, 2012
+</p>
+
+
+<h3>See Also</h3>
+
+
+<p><code><a href="binaryDatedTree.html">binaryDatedTree</a></code>
+</p>
+
+<hr /><div style="text-align: center;">[Package <em>rcolgem</em> version 0.0.5 <a href="00Index.html">Index</a>]</div>
+</body></html>

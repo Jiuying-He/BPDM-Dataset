@@ -1,0 +1,84 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><title>R: Compute infector probabilities between all pairs of sampled...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body>
+
+<table width="100%" summary="page for phylo.source.attribution {rcolgem}"><tr><td>phylo.source.attribution {rcolgem}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>
+Compute infector probabilities between all pairs of sampled lineages. 
+</h2>
+
+<h3>Description</h3>
+
+<p>For each pair of sampled lineages (u,v), the probability that u is the donor and v is the recipient is computed. This is conditional on 1) a genealogy representing the evolutionary history of the pathogen with branches in calendar time 2) the times that each lineage are sampled and 3) a time series of incidence and the number infected in the epidemic.  
+</p>
+
+
+<h3>Usage</h3>
+
+<pre>
+phylo.source.attribution( trees, sampleTimes, f.t, Y.t, maxTMRCA = NULL, res = 1e3, treeErrorTol = 1e-3)
+</pre>
+
+
+<h3>Arguments</h3>
+
+<table summary="R argblock">
+<tr valign="top"><td><code>trees</code></td>
+<td>
+<p>A list of ape::phylo or a multiPhylo</p>
+</td></tr>
+<tr valign="top"><td><code>sampleTimes</code></td>
+<td>
+<p>A named numeric vector providing the time of sampling for each lineage. Should have the same names as trees[[1]]$	tip.label</p>
+</td></tr>
+<tr valign="top"><td><code>f.t</code></td>
+<td>
+<p> Either a constant providing constant incidence rate of epidemic or a func(t) giving scalar incidence at time t. </p>
+</td></tr>
+<tr valign="top"><td><code>Y.t</code></td>
+<td>
+<p> Either a constant providing constant number of infected hosts rate of epidemic or a func(t) giving scalar number infected at time t. </p>
+</td></tr>
+<tr valign="top"><td><code>maxTMRCA</code></td>
+<td>
+<p> Infector probabilities are only computed for pairs with a TMRCA less than this threshold. </p>
+</td></tr>
+<tr valign="top"><td><code>res</code></td>
+<td>
+<p> Number of time points used for discrete time approximation </p>
+</td></tr>
+<tr valign="top"><td><code>treeErrorTol</code></td>
+<td>
+<p> Margin of error when computing heights of each node in tree given sampleTimes </p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>See vignettes for  detailed usage. 
+</p>
+
+
+<h3>Value</h3>
+
+<p>List with components $W: n by n matrix describing the probability that row infected column
+$missingInfector: Length n vector describing probability that infector of each lineage is not sampled
+</p>
+
+
+<h3>Author(s)</h3>
+
+<p>Erik M Volz
+</p>
+
+
+<h3>References</h3>
+
+<p>Volz, Erik M., and Simon DW Frost. Inferring the source of transmission with phylogenetic data. (2013): e1003397.
+</p>
+
+<hr /><div style="text-align: center;">[Package <em>rcolgem</em> version 0.0.5 <a href="00Index.html">Index</a>]</div>
+</body></html>

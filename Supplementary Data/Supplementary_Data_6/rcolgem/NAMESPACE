@@ -1,0 +1,6 @@
+exportPattern("^[[:alpha:]]+")
+importFrom(Rcpp, evalCpp)
+import(ape)
+import(inline)
+import(deSolve)
+useDynLib("rcolgem", "initfunc", "dQAL", "initfunc_dCA", "dCA")

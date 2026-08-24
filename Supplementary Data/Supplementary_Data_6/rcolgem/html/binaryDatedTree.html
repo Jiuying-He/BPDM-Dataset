@@ -1,0 +1,53 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><title>R: Create binary dated tree. The binaryDatedTree class includes...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="R.css" />
+</head><body>
+
+<table width="100%" summary="page for binaryDatedTree {rcolgem}"><tr><td>binaryDatedTree {rcolgem}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Create binary dated tree. The binaryDatedTree class includes heights for each node and other helper variables</h2>
+
+<h3>Description</h3>
+
+<p>Create binary dated tree binaryDatedTree class, includes
+heights for each node and other helper variables like maxSampleTime.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre>
+  binaryDatedTree(phylo, sampleTimes, sampleStates=NULL
+  , sampleStatesAnnotations=NULL)
+</pre>
+
+
+<h3>Arguments</h3>
+
+<table summary="R argblock">
+<tr valign="top"><td><code>phylo</code></td>
+<td>
+<p>ape::phylo tree</p>
+</td></tr>
+<tr valign="top"><td><code>sampleTimes</code></td>
+<td>
+<p>Named vector of sample times for each taxon. Names must correspond to phylo$tip.label</p>
+</td></tr>
+<tr valign="top"><td><code>sampleStates</code></td>
+<td>
+<p>Matrix of discrete character information for each taxon. If NULL, this may be inferred from taxon label. Rownames must correspond to phylo$tip.label.  Colnames must correspond to names of demes used in subsequent analysis. Each row is a probability vector summing to 1 (the probability that taxon occupies each deme). </p>
+</td></tr>
+<tr valign="top"><td><code>sampleStatesAnnotations</code></td>
+<td>
+<p>Vector of possible discrete character states for taxa. If inferring taxon state from label, this provides the possible matches for taxon annotations. The annotations are extracted from all text following '_' at the end of the taxon label. </p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A binaryDatedTree object. Includes numeric vector heights for each tip and internal node, the time before most recent sample when each node occurs. 
+</p>
+
+<hr /><div style="text-align: center;">[Package <em>rcolgem</em> version 0.0.5 <a href="00Index.html">Index</a>]</div>
+</body></html>
